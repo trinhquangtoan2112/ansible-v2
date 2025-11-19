@@ -1,0 +1,14 @@
+---
+# - name: Example Ansible playbook
+#   hosts: all
+#   remote_user: ubuntu
+#   roles:
+#     - python
+
+- name: Example install html
+  hosts: 
+    - all
+    - sver1
+  remote_user: ubuntu
+  roles:
+    - web

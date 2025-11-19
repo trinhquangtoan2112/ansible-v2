@@ -1,0 +1,33 @@
+---
+- hosts: localhost
+  become: true 
+  
+  tasks:
+    - name: Gather ec2_instance_facts
+      amazon.aws.ec2_instance_info:
+        aws_access_key: "{{access_key}}"  # From vault as defined
+        aws_secret_key: "{{secret_key}}"
+        region: us-east-1
+        filters:
+          "tag:Name": ansible node*
+      register: ec2_facts
+    - name: Print EC2 info
+      ansible.builtin.debug:
+        var: ec2_facts
+    - name: Show EC2 instance structure
+      ansible.builtin.debug:
+        var: item
+      loop: "{{ ec2_facts.instances }}"
+    - name: Show EC2 instance names
+      ansible.builtin.debug:
+        msg: "{{ item.tags.Name }}"
+      loop: "{{ ec2_facts.instances }}"
+    - name: Start Ec2 instance
+      amazon.aws.ec2_instance:
+        aws_access_key: "{{ access_key }}"
+        aws_secret_key: "{{ secret_key }}"
+        instance_ids: "{{ item.instance_id }}"
+        state: started
+        region: us-east-1
+      when: item.state.name == 'stopped' 
+      loop: "{{ ec2_facts.instances }}"

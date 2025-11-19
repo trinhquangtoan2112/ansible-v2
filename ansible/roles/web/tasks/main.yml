@@ -1,0 +1,41 @@
+---
+- name: install nginx
+  become: "{{ is_become }}" 
+  apt:
+    name: nginx
+    state: present
+    update_cache: "{{ is_become }}"
+
+- name: copy html file
+  become: "{{ is_become }}"
+  copy:
+    src: "{{index_file}}"
+    dest: /var/www/html/index.nginx-debian.html
+    owner: ubuntu
+    group: www-data
+    mode: '0644'
+
+# - name: restartnginx
+#   become: yes
+#   service:
+#     name: nginx
+#     state: restarted
+#     enabled: yes
+
+- name: update nginx
+  template:
+    src: update.html
+    dest: /var/www/html/index.nginx-debian.html
+  notify: restart nginx
+  become: "{{ is_become }}"
+
+- name: print fruits
+  file:
+    path: "/home/ubuntu/{{ fruits[0] }}"
+    state: directory
+- name: print fruits price
+  file: 
+    path: "/home/ubuntu/{{ fruits[0] }}/{{ fruits_pricing.apple }}.txt"
+    state: touch
+
+  

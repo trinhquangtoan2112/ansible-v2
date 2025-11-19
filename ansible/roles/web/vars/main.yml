@@ -1,0 +1,23 @@
+nginx_port: 8080
+index_file: index.html
+is_become: yes
+is_enabled: true
+fruits:
+  - apple
+  - banana
+  - mango
+fruits_pricing:
+  apple: 1.2
+  banana: 0.5
+  mango: 1.5
+
+  
+fruitzs_pricing:
+  - name: "1zxx"
+    apple: apple
+      - apple
+      - ballon
+  - name: "1zwwxx"
+    banana: banana
+  - name: "1zxwwx"
+    mango: mango

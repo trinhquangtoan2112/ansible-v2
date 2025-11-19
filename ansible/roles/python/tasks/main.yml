@@ -1,0 +1,21 @@
+---
+- name: installing packages for python env
+  become: yes
+  apt:
+    name:
+      - python3-pip
+    update_cache: yes
+
+- name: create folder
+  file:
+    path: /home/ubuntu/testAnsible
+    state: directory
+
+- name: create file
+  file:
+    path: /home/ubuntu/testAnsible/ansible.txt
+    state: touch
+
+- name: install apache
+  become: yes
+  apt: name=apache2 state=latest update_cache=yes

@@ -1,0 +1,16 @@
+--- 
+- name: start an instance with a public IP address
+  amazon.aws.ec2_instance:
+    name: "ansible-instance"
+    instance_type: t3.micro
+    security_group: 
+      - sg-00087e2f447d0bbbd
+    region: us-east-1
+    aws_access_key: "{{access_key}}"  # From vault as defined
+    aws_secret_key: "{{secret_key}}"  # From vault as defined      
+    network:
+      assign_public_ip: true
+    image_id: ami-0ecb62995f68bb549
+    count: 1
+    tags:
+      Environment: Testing
