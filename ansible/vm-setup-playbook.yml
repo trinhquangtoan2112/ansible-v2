@@ -12,3 +12,16 @@
   remote_user: ubuntu
   roles:
     - web
+  max_fail_percentage: 50 // 50% of the hosts can fail before Ansible stops the playbook execution
+  serial: 2  // Run the playbook on 2 hosts at a time
+  environment:
+    ENV: production
+    proxy: http://proxy.example.com:8080
+
+- name: Example install database
+  hosts: 
+    - db1
+  remote_user: database_user
+  roles:
+    - database
+    - python

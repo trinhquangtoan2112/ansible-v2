@@ -1,3 +1,12 @@
 [gcp-host]
 10.0.74.35 ansible_ssh_private_key_file=/home/ubuntu/keypair/node-ansible.pem
 10.0.155.27 ansible_ssh_private_key_file=/home/ubuntu/keypair/node-ansible.pem
+
+[db]
+10.0.74.32 ansible_ssh_private_key_file=/home/ubuntu/keypair/node1-ansible.pem
+10.0.155.17 ansible_ssh_private_key_file=/home/ubuntu/keypair/node1-ansible.pem
+
+
+[all:children]
+gcp-host
+db

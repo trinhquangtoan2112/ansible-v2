@@ -1,0 +1,8 @@
+- name: copy html file
+  become: "{{ is_become }}"
+  copy:
+    src: "{{index_file}}"
+    dest: /var/www/html/index.nginx-debian.html
+    owner: ubuntu
+    group: www-data
+    mode: '0644'

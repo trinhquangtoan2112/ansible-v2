@@ -1,10 +1,11 @@
 ---
 - name: install nginx
   become: "{{ is_become }}" 
-  apt:
+  ansible.builtin.apt:
     name: nginx
     state: present
     update_cache: "{{ is_become }}"
+  # when: ansible_os_family == "Debian"
 
 - name: copy html file
   become: "{{ is_become }}"
@@ -37,5 +38,9 @@
   file: 
     path: "/home/ubuntu/{{ fruits[0] }}/{{ fruits_pricing.apple }}.txt"
     state: touch
+
+
+
+
 
   
