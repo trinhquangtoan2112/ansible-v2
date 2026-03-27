@@ -38,6 +38,15 @@
   file: 
     path: "/home/ubuntu/{{ fruits[0] }}/{{ fruits_pricing.apple }}.txt"
     state: touch
+    content: "The price of {{ fruits[0] }} is {{ fruits_pricing.apple }} dollars"
+
+
+- name: test fruits
+  file:
+    path: "/home/ubuntu/{{ fruits[1] }}"
+    state: directory
+    content: "The price of {{ fruits[1] }} is {{ fruits_pricing.banana }} dollars "
+
 
 
 

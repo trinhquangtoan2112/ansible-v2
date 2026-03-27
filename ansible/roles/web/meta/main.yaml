@@ -1,0 +1,4 @@
+dependencies:
+  - role: common
+  - allow_duplicates:  true // cho phep chay lai mot lan nua 
+  - ignore_errors: true // bo qua loi neu co loi xay ra
